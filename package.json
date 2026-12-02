@@ -3,12 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node generate-images.mjs",
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "node generate-images.mjs && next build",
+    "postbuild": "node scripts/prepare-standalone.mjs",
+    "build:cloudflare": "node generate-images.mjs && opennextjs-cloudflare build",
+    "preview:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare preview",
+    "deploy:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare deploy",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.85.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -21,6 +29,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.170.0"
   }
 }
