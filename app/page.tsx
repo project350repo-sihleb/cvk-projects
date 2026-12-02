@@ -157,7 +157,9 @@ function BrandMark() {
   );
 }
 
-function getProjectPhotos(files: readonly string[]) {
+type ProjectPhoto = (typeof allImages)[number];
+
+function getProjectPhotos(files: readonly ProjectPhoto[]) {
   const imageFiles = [...files];
 
   for (let index = imageFiles.length - 1; index > 0; index -= 1) {
@@ -168,10 +170,10 @@ function getProjectPhotos(files: readonly string[]) {
     ];
   }
 
-  return imageFiles.slice(0, 21).map((filename, index) => ({
-    src: `/images/${encodeURIComponent(filename)}`,
-    alt: `CVK Projects renovation and maintenance project ${index + 1}`,
-    label: `Project ${String(index + 1).padStart(2, "0")}`,
+  return imageFiles.slice(0, 21).map((photo) => ({
+    src: `/images/${photo.filename}`,
+    alt: photo.alt,
+    label: photo.label,
   }));
 }
 

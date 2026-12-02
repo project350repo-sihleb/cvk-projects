@@ -1,4 +1,4 @@
-import { cpSync, existsSync } from "node:fs";
+import { cpSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";
 
 const projectRoot = process.cwd();
@@ -16,5 +16,6 @@ for (const [source, destination] of assetsToCopy) {
     throw new Error(`Required standalone asset directory is missing: ${source}`);
   }
 
+  rmSync(destination, { recursive: true, force: true });
   cpSync(source, destination, { recursive: true });
 }
